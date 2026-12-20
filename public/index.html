@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linux Terminal Command Coach</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="prompt-glyph">&gt;_</span>
+      <div>
+        <h1>Linux Terminal Command Coach</h1>
+        <p class="subtitle">Zero-host-risk virtual shell · Semantic grading · Danger guardrails</p>
+      </div>
+    </div>
+    <div class="stats" id="stats-bar">
+      <span class="stat-pill" id="stat-progress">0 / 24</span>
+      <span class="stat-pill" id="stat-difficulty">beginner</span>
+      <span class="stat-pill" id="stat-streak">streak 0</span>
+      <button class="btn toggle-btn" id="fish-toggle" type="button" title="Toggle Fish shell dialect notes (Alt+F)">
+        Dialect: <strong id="dialect-label">Bash / POSIX</strong>
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Sidebar: Tracks, Task Queue, Virtual FS Tree -->
+    <aside class="sidebar">
+      <section class="panel">
+        <div class="panel-header">Tracks</div>
+        <div class="track-list" id="track-list"></div>
+      </section>
+
+      <section class="panel task-queue-panel">
+        <div class="panel-header">
+          <span>Tasks</span>
+          <span class="muted" id="queue-count"></span>
+        </div>
+        <ul class="task-list" id="task-list"></ul>
+      </section>
+
+      <section class="panel vfs-panel">
+        <div class="panel-header">
+          <span>Virtual FS</span>
+          <span class="muted" id="vfs-cwd"></span>
+        </div>
+        <pre class="vfs-tree" id="vfs-tree"></pre>
+      </section>
+    </aside>
+
+    <!-- Center: Active Task + Terminal -->
+    <section class="terminal-pane">
+      <article class="task-card" id="task-card">
+        <div class="task-meta">
+          <span class="badge" id="task-track"></span>
+          <span class="badge diff" id="task-diff"></span>
+          <span class="badge status-badge" id="task-status"></span>
+          <span class="task-id muted" id="task-id"></span>
+        </div>
+        <h2 id="task-title">Loading task…</h2>
+        <p id="task-prompt"></p>
+        <div class="action-bar">
+          <button class="btn" id="btn-hint" type="button" title="Progressive hint (Alt+H)">Hint</button>
+          <button class="btn" id="btn-solution" type="button" title="Reveal solution (Alt+S)">Solution</button>
+          <button class="btn" id="btn-retry" type="button" title="Reset virtual environment (Alt+R)">Retry / Reset</button>
+          <button class="btn" id="btn-skip" type="button" title="Skip task (Alt+N)">Skip</button>
+          <button class="btn primary" id="btn-next" type="button" title="Next task">Next Task →</button>
+        </div>
+      </article>
+
+      <div class="terminal-shell" id="terminal-shell">
+        <div class="terminal-output" id="terminal-output" aria-live="polite"></div>
+        <form class="terminal-input-row" id="cmd-form" autocomplete="off">
+          <label class="ps1" id="ps1" for="cmd-input">dev@lab-web-01:~/project$</label>
+          <input
+            id="cmd-input"
+            type="text"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            placeholder="Type a Linux command (or hint, solution, skip, retry, help)…"
+            autofocus
+          />
+        </form>
+      </div>
+      <div class="shortcut-bar">
+        <span><kbd>Enter</kbd> Run</span>
+        <span><kbd>↑</kbd>/<kbd>↓</kbd> History</span>
+        <span><kbd>Alt+H</kbd> Hint</span>
+        <span><kbd>Alt+S</kbd> Solution</span>
+        <span><kbd>Alt+R</kbd> Reset env</span>
+        <span><kbd>Alt+N</kbd> Next</span>
+        <span><kbd>Alt+F</kbd> Fish notes</span>
+        <span><kbd>Ctrl+L</kbd> Clear</span>
+      </div>
+    </section>
+
+    <!-- Right Inspector: Verdict, Token Breakdown, Edge Cases, Fish Notes -->
+    <aside class="inspector" id="inspector">
+      <section class="panel" id="verdict-panel">
+        <div class="panel-header">Evaluation</div>
+        <div id="verdict-body" class="inspector-body">
+          <p class="muted">Run a command to inspect its verdict, token breakdown, simulated output, and edge cases.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">Token &amp; Flag Breakdown</div>
+        <div id="breakdown-body" class="inspector-body">
+          <p class="muted">Every command, flag, pipe, redirect, and argument is explained here.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">Edge Cases &amp; Safer Alternatives</div>
+        <div id="edge-body" class="inspector-body">
+          <p class="muted">Gotchas and safer idioms appear after each attempt.</p>
+        </div>
+      </section>
+
+      <section class="panel fish-panel" id="fish-panel">
+        <div class="panel-header">
+          <span>Fish Shell Dialect Notes</span>
+          <span class="badge fish-badge" id="fish-state-badge">AUTO</span>
+        </div>
+        <div id="fish-body" class="inspector-body">
+          <p class="muted">Defaults to Bash / POSIX sh. Toggle Dialect or include syntax like <code>$(...)</code>, <code>export</code>, <code>&amp;&amp;</code>, or <code>2&gt;&amp;1</code> to compare with Fish.</p>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
